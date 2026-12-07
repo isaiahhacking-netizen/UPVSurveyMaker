@@ -52,7 +52,7 @@ def modify_questions(survey_questions):
                     for x in range(len(_survey_questions)):
                         print(f"{x + 1}. {_survey_questions[x]}")
                     remove_question = int(input("\nEnter the question to remove: "))
-                    del _survey_questions[remove_question+1]
+                    del _survey_questions[remove_question+-1]
                 elif choice_modify == 3:
                     for x in range(len(_survey_questions)):
                         print(f"{x + 1}. {_survey_questions[x]}")
