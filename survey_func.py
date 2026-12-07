@@ -25,31 +25,51 @@ def modify_questions(survey_questions):
     """
     Tries to check if there are existing survey questions and displays them if there is and gives the user a choice to choose a question and modify it
     """
-    if not survey_questions:
+    _survey_questions = survey_questions
+
+    if not _survey_questions:
         print("\nThere are currently no survey questions. Try creating a new survey")
     else:
         print("\nCurrent Survey Questions: ")
-        for x in range(len(survey_questions)):
-            print(f"{x+1}. {survey_questions[x]}")
-
+        for x in range(len(_survey_questions)):
+            print(f"{x+1}. {_survey_questions[x]}")
         while True:
             try:
-                select = int(input("\nSelect no. of question to modify or enter 0 to exit: "))
-
-                if select == 0:
-                    break
-
-                if select > len(survey_questions) or select < 1:
+                print ("""
+            1. Add Question
+            2. Remove Question
+            3. Modify a Question
+            4. Exit 
+            """)
+                choice_modify = int(input("Enter (1, 2, 3): "))
+                if 0 <choice_modify < 4:
                     print("Please enter a valid number of the question to modify.")
                     continue
-
-                while True:
+                if choice_modify == 1:
+                    add_question = input("\nEnter the new question: ")
+                    _survey_questions.extend(add_question)
+                elif choice_modify == 2:
+                    for x in range(len(_survey_questions)):
+                        print(f"{x + 1}. {_survey_questions[x]}")
+                    remove_question = int(input("\nEnter the question to remove: "))
+                    del _survey_questions[remove_question+1]
+                elif choice_modify == 3:
+                    for x in range(len(_survey_questions)):
+                        print(f"{x + 1}. {_survey_questions[x]}")
+                    select = int(input("\nSelect no. of question to modify: "))
+                    if select > len(_survey_questions) + 1 or select < 1:
+                        print("Please enter a valid number of the question to modify.")
+                        continue
                     new_question = input(f"\nEnter the new question for no. {select}: ")
                     if new_question:
-                        survey_questions[select-1] = new_question
+                        _survey_questions[select] = new_question
                         create_survey(survey_questions)
-                        break
-                    print("New question can't be empty'")
+                    else:
+                        print("New question can't be empty'")
+                        continue
+                elif choice_modify == 0:
+                    break
+
             except ValueError:
                 print("Please enter an integer")
                 continue
@@ -67,14 +87,15 @@ def answer_survey(survey):
     """
     Allows the user to answer every question in the survey and returns a dictionary
     """
-
     answers = {}
 
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
     else:
         x = 0
+        num_respondent = int(input("Enter a number of respondents: "))
         while x < len(survey):
+            list_val = []
             print(f"\n{x+1}. {survey[x]}")
             try:
                 """
@@ -87,16 +108,19 @@ def answer_survey(survey):
                             DisAgree                                                 Agree    
                 -------------------------------------------------------------------------------
                 """)
-                question_answer = int(input("Enter Answer (1,2,3,4,5): "))
-                if (question_answer > 5 or question_answer <1):
-                    print("Please enter an integer between 1 and 5")
-                    continue
-                answers[survey[x]] = question_answer
+                for i in range (num_respondent):
+                    question_answer = int(input("Enter Answer (1,2,3,4,5): "))
+                    if question_answer > 5 or question_answer <1:
+                        print("Please enter an integer between 1 and 5")
+                        continue
+                    list_val.append(question_answer)
+                answers[survey[x]] = list_val
                 x += 1
             except ValueError:
                 print("Please enter an integer between 1 and 5")
                 continue
-        return answers
+
+    return answers
 
 def display_responses(answers):
     """
@@ -109,18 +133,28 @@ def display_responses(answers):
         n = 1
         for question, answer in answers.items():
             print(f"\n{n}. {question}")
-            print(f"Answer: {answer}")
+            print (f"Data points: |", end= " ")
+            for k in answer:
+                print (f"{k} | ", end = " ")
             n +=1
 
 def analyze_results (answers):
     """
-    Analyzes the results of the survey and returns the interpretation based on the Likert Scaleu
+    Analyzes the results of the survey and returns the interpretation based on the Likert Scale
     """
+    ques_mean = {}
     list_val = []
+
     for values in answers.values():
-        list_val.append(values)
+        for k in values:
+            list_val.append(k)
+
+    for key, values in answers.items():
+        _mean = sum(values)/len(values)
+        ques_mean[key] = _mean
 
     try:
+
         _mean = sum(list_val)/len(list_val)
         print("""
                         --------------------------------------------------------------------------------
@@ -129,6 +163,8 @@ def analyze_results (answers):
                                     DisAgree                                                 Agree    
                         --------------------------------------------------------------------------------
                         """)
+        for key, value in ques_mean.items():
+            print (f"Question: {key} has a mean of {value}")
         if 1<=_mean <=1.8:
             return f"\nMean: {_mean} \nInterpretations: Strongly Disagree"
         elif 1.81<=_mean <=2.60:
@@ -139,6 +175,9 @@ def analyze_results (answers):
             return f"\nMean: {_mean} \nInterpretations: Agree"
         elif 4.21<=_mean <=5.00:
             return f"\nMean: {_mean} \nInterpretations: Strongly Agree"
+
+
+
     except ZeroDivisionError:
         print ("There are currently no answers for the survey questions.")
 
