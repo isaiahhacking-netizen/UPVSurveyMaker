@@ -1,0 +1,33 @@
+Index: main.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import survey_func as sf\r\n\r\ndef main():\r\n    answers = {}\r\n    \"\"\"\r\n    Displays a command line interface and allows the user to choose different options / actions in a continuous loop\r\n    \"\"\"\r\n    while True:\r\n        print(\"\\n\"+\"-\"*5 + \"Custom Survey Creator and Response Analyzer\" + \"-\"*5)\r\n        print(\"1. Create New Survey\\t 4. Display Survey Responses\")\r\n        print(\"2. Modify Question\\t 5. Analyze Survey Results\")\r\n        print(\"3. Answer Survey\\t 6. Exit Program\")\r\n\r\n        try:\r\n            user_input = int(input(\"Enter option 1-6: \"))\r\n            if user_input > 6 or user_input < 1:\r\n                print(\"Invalid Option, Please try again\")\r\n                continue\r\n\r\n            if user_input == 1:\r\n                #Create a new survey and write into survey_questions.txt\r\n                print(\"\\n\" + \"=\"*10 + \"Create New Survey\" + \"=\"*10)\r\n                questions = []\r\n\r\n                n = 0\r\n                while True:\r\n                    survey_q = input(f\"\\nEnter question no. {n+1} or enter 0 to finish: \")\r\n                    if not survey_q:\r\n                        print(\"Question can't be empty!\")\r\n                        continue\r\n                    if survey_q == \"0\" and n == 0:\r\n                        print(\"Survey can't be empty!'\")\r\n                        continue\r\n                    if survey_q == \"0\":\r\n                        sf.create_survey(questions)\r\n                        break\r\n                    questions.append(survey_q)\r\n                    n += 1\r\n            if user_input ==2:\r\n                sf.modify_questions(sf.load_questions())\r\n            if user_input ==3:\r\n                answers = sf.answer_survey(sf.load_questions())\r\n            if user_input ==4:\r\n                sf.display_responses(answers)\r\n            if user_input ==5:\r\n                print (sf.analyze_results(answers))\r\n            if user_input ==6:\r\n                break\r\n        except ValueError:\r\n            print(\"Invalid Option, Please try again\")\r\n            continue\r\n\r\nmain()\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/main.py b/main.py
+--- a/main.py	(revision 7bb9d4f477157a952ef192f415dd2321461ceba7)
++++ b/main.py	(date 1796651397230)
+@@ -51,3 +51,5 @@
+             continue
+ 
+ main()
++
++
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1796650740573)
++++ b/.idea/vcs.xml	(date 1796650740573)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
