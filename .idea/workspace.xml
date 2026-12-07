@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f3823108-07dc-4e0c-b32d-2c30eab2f8ae" name="Changes" comment="Full Classes Implementation n shit by isaiah" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="PUSH_AUTO_UPDATE" value="true" />
+    <option name="PUSH_TAGS">
+      <GitPushTagMode>
+        <option name="argument" value="--tags" />
+        <option name="title" value="All" />
+      </GitPushTagMode>
+    </option>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="testing" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/isaiahhacking-netizen/UPVSurveyMaker.git&quot;,
+    &quot;accountId&quot;: &quot;2d088529-a8ac-4cf0-9238-7fb8b4c38141&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.081532477669342" />
+      <entry key="MS500" value="2.174654621770107" />
+      <entry key="S2" value="7.921711924673523" />
+      <entry key="S5" value="16.5795790594276" />
+      <entry key="S10" value="25.558874176082096" />
+      <entry key="S30" value="41.10570680845888" />
+      <entry key="S60" value="49.75328984913576" />
+      <entry key="M2" value="57.57675083318774" />
+      <entry key="M5" value="72.5498262425817" />
+      <entry key="M10" value="96.59811951325534" />
+      <entry key="M15" value="120.93070210357375" />
+      <entry key="M30" value="188.9988196322077" />
+      <entry key="H1" value="282.6029299812509" />
+      <entry key="H2" value="370.37048057040585" />
+      <entry key="H4" value="432.4945351405407" />
+      <entry key="D1" value="497.324791657886" />
+      <entry key="W1" value="509.8653955032464" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.6523876776399457E-123" />
+      <entry key="S2" value="2.371272162120202E-31" />
+      <entry key="S5" value="7.902054766296718E-13" />
+      <entry key="S10" value="1.2389975848096515E-6" />
+      <entry key="S30" value="0.01700803546248888" />
+      <entry key="S60" value="0.1919469196337121" />
+      <entry key="M2" value="0.8149021880064302" />
+      <entry key="M5" value="3.259644948950538" />
+      <entry key="M10" value="7.466999999900927" />
+      <entry key="M15" value="11.843402897069309" />
+      <entry key="M30" value="24.123612615975407" />
+      <entry key="H1" value="40.358648792198316" />
+      <entry key="H2" value="55.03365651508872" />
+      <entry key="H4" value="65.1969670696124" />
+      <entry key="D1" value="75.65175676295684" />
+      <entry key="W1" value="77.65882146754082" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.1071297532759931" />
+      <entry key="MS500" value="1.292146305707818" />
+      <entry key="S2" value="7.232172461847976" />
+      <entry key="S5" value="16.033987661661158" />
+      <entry key="S10" value="25.149446190095322" />
+      <entry key="S30" value="40.9173703306306" />
+      <entry key="S60" value="49.82009246448293" />
+      <entry key="M2" value="58.30588143247571" />
+      <entry key="M5" value="75.74580104806466" />
+      <entry key="M10" value="104.01075298522804" />
+      <entry key="M15" value="132.7228200563387" />
+      <entry key="M30" value="213.07604869634167" />
+      <entry key="H1" value="322.92466723034437" />
+      <entry key="H2" value="425.379435746518" />
+      <entry key="H4" value="497.6769767592059" />
+      <entry key="D1" value="572.9737531290698" />
+      <entry key="W1" value="587.5238073526307" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3N9CHM1rexje2tf97NaVhGwkB6R" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.main.executor": "Run",
+    "Python.survey_func.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/Isaiah/PycharmProjects/UPVSurveyMaker",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Isaiah\PycharmProjects\UPVSurveyMaker" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f3823108-07dc-4e0c-b32d-2c30eab2f8ae" name="Changes" comment="" />
+      <created>1796649808324</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796649808324</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Creation of main.py">
+      <option name="closed" value="true" />
+      <created>1796649938680</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796649938680</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Creation of main.py">
+      <option name="closed" value="true" />
+      <created>1796650109467</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796650109467</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Creation of main.py">
+      <option name="closed" value="true" />
+      <created>1796651611035</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796651611035</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Creation of main.py">
+      <option name="closed" value="true" />
+      <created>1796652721901</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796652721901</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Full Classes Implementation n shit by isaiah">
+      <option name="closed" value="true" />
+      <created>1796657485926</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796657485926</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Creation of main.py" />
+    <MESSAGE value="Full Classes Implementation n shit by isaiah" />
+    <option name="LAST_COMMIT_MESSAGE" value="Full Classes Implementation n shit by isaiah" />
+  </component>
+</project>
