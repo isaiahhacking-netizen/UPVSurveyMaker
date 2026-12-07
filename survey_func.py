@@ -92,33 +92,33 @@ def answer_survey(survey):
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
     else:
-        x = 0
         num_respondent = int(input("Enter a number of respondents: "))
-        while x < len(survey):
-            list_val = []
-            print(f"\n{x+1}. {survey[x]}")
-            try:
-                """
-                This table is interchangeable using existing tabulate nodules
-                """
-                print ("""
-                -------------------------------------------------------------------------------
-                choice      1             2              3               4           5
-                response    Strongly      Disagree       Neutral         Agree       Strongly
-                            DisAgree                                                 Agree    
-                -------------------------------------------------------------------------------
-                """)
-                for i in range (num_respondent):
-                    question_answer = int(input("Enter Answer (1,2,3,4,5): "))
+        for i in range(num_respondent):
+            x = 0
+            while x < len(survey):
+                list_val = []
+                print(f"\nQuestion {x+1}: {survey[x]}")
+                try:
+                    """
+                    This table is interchangeable using existing tabulate nodules
+                    """
+                    print ("""
+                    -------------------------------------------------------------------------------
+                    choice      1             2              3               4           5
+                    response    Strongly      Disagree       Neutral         Agree       Strongly
+                                DisAgree                                                 Agree    
+                    -------------------------------------------------------------------------------
+                    """)
+                    question_answer = int(input(f"Enter Answer for respondent {i+1} (1,2,3,4,5): "))
                     if question_answer > 5 or question_answer <1:
                         print("Please enter an integer between 1 and 5")
                         continue
                     list_val.append(question_answer)
-                answers[survey[x]] = list_val
-                x += 1
-            except ValueError:
-                print("Please enter an integer between 1 and 5")
-                continue
+                    answers[survey[x]] = list_val
+                    x += 1
+                except ValueError:
+                    print("Please enter an integer between 1 and 5")
+                    continue
 
     return answers
 
