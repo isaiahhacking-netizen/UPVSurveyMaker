@@ -117,12 +117,11 @@ def analyze_results (answers):
     Analyzes the results of the survey and returns the interpretation based on the Likert Scaleu
     """
     list_val = []
-    n = 0
     for values in answers.values():
         list_val.append(values)
-        n +=1
+
     try:
-        _mean = sum(list_val)/n
+        _mean = sum(list_val)/len(list_val)
         print("""
                         --------------------------------------------------------------------------------
                         Mean Range  1.00 - 1.80   1.81 - 2.60    2.61 - 3.40     3.41-4.20   4.21 - 5.00
@@ -142,3 +141,5 @@ def analyze_results (answers):
             return f"\nMean: {_mean} \nInterpretations: Strongly Agree"
     except ZeroDivisionError:
         print ("There are currently no answers for the survey questions.")
+
+
