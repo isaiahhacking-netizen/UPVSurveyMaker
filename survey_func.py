@@ -150,15 +150,6 @@ class Survey:
         self.name = name
         self.questions = questions
 
-    def get_name(self):
-        return self.name
-
-    def add_question(self,question):
-        self.questions.append(question)
-
-    def remove_question(self,question):
-        self.questions.remove(question)
-
     def modify_question(self,question_index,new_question):
         self.questions[question_index] = new_question
 
@@ -166,19 +157,21 @@ class Survey:
         return self.questions
 
     def get_answers(self):
-        answers = []
+        answers = {}
         for question in self.questions:
             if question.get_answer():
-                answers.append(question.get_answer())
+                answers[question.get_name()] = question.get_answer()
         return answers
+
+    def get_results(self):
+        if not self.get_answers():
+            return "No questions answers found, try answering questions first."
+
+        current_answers = []
+        for answers in self.get_answers().values():
+            current_answers
 
 class Question:
     def __init__(self,name,answer):
         self.name = name
         self.answer = answer
-
-    def get_name(self):
-        return self.name
-
-    def get_answer(self):
-        return self.answer
