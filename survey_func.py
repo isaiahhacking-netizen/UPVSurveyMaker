@@ -62,7 +62,7 @@ def modify_questions(survey_questions):
                         continue
                     new_question = input(f"\nEnter the new question for no. {select}: ")
                     if new_question:
-                        _survey_questions[select] = new_question
+                        _survey_questions[select-1] = new_question
                         create_survey(survey_questions)
                     else:
                         print("New question can't be empty'")
