@@ -98,6 +98,8 @@ def answer_survey(survey):
                 continue
         return answers
 
+    return None
+
 def display_responses(answers):
     """
     Checks if the survey has been answered and if so, prints it
@@ -142,3 +144,41 @@ def analyze_results (answers):
             return f"\nMean: {_mean} \nInterpretations: Strongly Agree"
     except ZeroDivisionError:
         print ("There are currently no answers for the survey questions.")
+
+class Survey:
+    def __init__(self,name,questions):
+        self.name = name
+        self.questions = questions
+
+    def get_name(self):
+        return self.name
+
+    def add_question(self,question):
+        self.questions.append(question)
+
+    def remove_question(self,question):
+        self.questions.remove(question)
+
+    def modify_question(self,question_index,new_question):
+        self.questions[question_index] = new_question
+
+    def get_questions(self):
+        return self.questions
+
+    def get_answers(self):
+        answers = []
+        for question in self.questions:
+            if question.get_answer():
+                answers.append(question.get_answer())
+        return answers
+
+class Question:
+    def __init__(self,name,answer):
+        self.name = name
+        self.answer = answer
+
+    def get_name(self):
+        return self.name
+
+    def get_answer(self):
+        return self.answer
