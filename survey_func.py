@@ -5,19 +5,28 @@ A module designed to handle operations such as creating, modifying, and analyzin
 
 filename = "survey_questions.txt"
 
-def check_input(prompt,min,max):
+
+def check_input(prompt, min=None, max=None):
     """
-    Checks the input to be between the min and max and returns an integer
+    Checks whether the input is an integer and, if specified,
+    whether it is within the given minimum and maximum.
     """
     while True:
         try:
             value = int(input(prompt))
-            if value > max or value < min:
-                print(f"Please enter an integer between {min} and {max}")
+
+            if min is not None and value < min:
+                print(f"Please enter an integer greater than or equal to {min}.")
                 continue
+
+            if max is not None and value > max:
+                print(f"Please enter an integer less than or equal to {max}.")
+                continue
+
             return value
+
         except ValueError:
-            print(f"Please enter an integer between {min} and {max}")
+            print("Please enter a valid integer.")
 
 
 def load_questions():
@@ -52,17 +61,24 @@ def modify_questions(survey_questions):
     3. Modify a Question
     0. Exit 
     """)
-        choice_modify = check_input("Enter (1, 2, 3): ",0,3)
+        choice_modify = check_input("Enter (0-3): ",0,3)
         if choice_modify == 1:
 
             add_question = input("\nEnter the new question: ")
-            survey_questions.append(add_question)
+
+            if add_question:
+                survey_questions.append(add_question)
+                create_survey(survey_questions)
+
+            else:
+                print("Question can't be empty!")
         elif choice_modify == 2:
 
             for x in range(len(survey_questions)):
                 print(f"{x + 1}. {survey_questions[x]}")
             remove_question = check_input("\nEnter the question to remove: ",1,len(survey_questions))
             del survey_questions[remove_question-1]
+            create_survey(survey_questions)
         elif choice_modify == 3:
 
             for x in range(len(survey_questions)):
@@ -97,25 +113,22 @@ def answer_survey(survey):
 
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
-        return
-    num_respondent = int(input("Enter a number of respondents: "))
+        return None
+    num_respondent = check_input("Enter a number of respondents: ",1)
     for i in range(num_respondent):
         x = 0
 
         while x < len(survey):
             list_val = []
-            print(f"\nQuestion {x+1}: {survey[x]}")
-            """
-            This table is interchangeable using existing tabulate nodules
-            """
-            print ("""
-            -------------------------------------------------------------------------------
-            choice      1             2              3               4           5
-            response    Strongly      Disagree       Neutral         Agree       Strongly
-                        DisAgree                                                 Agree    
-            -------------------------------------------------------------------------------
-            """)
-            question_answer = check_input(f"Enter Answer for respondent {i+1} (1,2,3,4,5): ",1,5)
+            print(f"\nQuestion {x + 1}: {survey[x]}")
+            print("""
+                -------------------------------------------------------------------------------
+                choice      1             2              3               4           5
+                response    Strongly      Disagree       Neutral         Agree       Strongly
+                            Disagree                                                 Agree    
+                -------------------------------------------------------------------------------
+                """)
+            question_answer = check_input(f"Enter Answer for respondent {i + 1} (1,2,3,4,5): ", 1, 5)
 
             list_val.append(question_answer)
             if survey[x] in answers:
@@ -146,6 +159,10 @@ def analyze_results (answers):
     """
     Analyzes the results of the survey and returns the interpretation based on the Likert Scale
     """
+    if not answers:
+        print("\nThere are currently no results to analyze.")
+        return None
+
     ques_mean = {}
     list_val = []
 
@@ -157,17 +174,17 @@ def analyze_results (answers):
         _mean = sum(values)/len(values)
         ques_mean[key] = _mean
 
-    _mean = sum(list_val)/len(list_val)
+    _mean = round(sum(list_val) / len(list_val), 2)
     print("""
                     --------------------------------------------------------------------------------
                     Mean Range  1.00 - 1.80   1.81 - 2.60    2.61 - 3.40     3.41-4.20   4.21 - 5.00
                     response    Strongly      Disagree       Neutral         Agree       Strongly
-                                DisAgree                                                 Agree    
+                                Disagree                                                 Agree    
                     --------------------------------------------------------------------------------
                     """)
     for key, value in ques_mean.items():
         print (f"Question: {key} has a mean of {value}")
-    if 1<=_mean <=1.8:
+    if 1.00<=_mean <=1.80:
         print (f"\nMean: {_mean} \nInterpretations: Strongly Disagree")
     elif 1.81<=_mean <=2.60:
         print (f"\nMean: {_mean} \nInterpretations: Disagree")

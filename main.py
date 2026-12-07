@@ -1,10 +1,10 @@
 import survey_func as sf
 
 def main():
+    """
+        Displays a command line interface and allows the user to choose different options / actions in a continuous loop
+    """
     answers = {}
-    """
-    Displays a command line interface and allows the user to choose different options / actions in a continuous loop
-    """
     while True:
         print("\n"+"-"*5 + "Custom Survey Creator and Response Analyzer" + "-"*5)
         print("1. Create New Survey\t 4. Display Survey Responses")
@@ -17,32 +17,32 @@ def main():
             #Create a new survey and write into survey_questions.txt
             print("\n" + "="*10 + "Create New Survey" + "="*10)
             questions = []
+            n = sf.check_input("Enter number of questions: ",1)
 
-            n = 0
-            while True:
-                survey_q = input(f"\nEnter question no. {n+1} or enter 0 to finish or -1 to exit: ")
+            i = 0
+            while i < n:
+                survey_q = input(f"Enter question {i + 1}: ")
+
                 if not survey_q:
                     print("Question can't be empty!")
                     continue
-                if survey_q == "-1":
-                    break
-                if survey_q == "0" and n == 0:
-                    print("Survey can't be empty!'")
-                    continue
-                if survey_q == "0":
-                    sf.create_survey(questions)
-                    break
+
                 questions.append(survey_q)
-                n += 1
-        if user_input ==2:
+                i += 1
+            sf.create_survey(questions)
+            print("\nSurvey successfully created!")
+            answers.clear()
+
+        elif user_input ==2:
             sf.modify_questions(sf.load_questions())
-        if user_input ==3:
+            answers.clear()
+        elif user_input ==3:
             answers = sf.answer_survey(sf.load_questions())
-        if user_input ==4:
+        elif user_input ==4:
             sf.display_responses(answers)
-        if user_input ==5:
+        elif user_input ==5:
             sf.analyze_results(answers)
-        if user_input ==6:
+        elif user_input ==6:
             break
 
 main()
