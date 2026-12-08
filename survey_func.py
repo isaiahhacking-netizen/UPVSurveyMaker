@@ -69,15 +69,14 @@ def modify_questions(survey_questions):
                 break
             if add_question in survey_questions:
                 print("\nQuestion already exists.")
-                break
+                continue
             if add_question:
                 print(f"\nAdded question {add_question} to the survey")
                 survey_questions.append(add_question)
                 create_survey(survey_questions)
             else:
                 print("Question can't be empty!")
-                break
-            answers.clear()
+                continue
 
         elif choice_modify == 2:
             remove_question = check_input("\nEnter the question to remove or 0 to return: ",0,len(survey_questions))
@@ -93,6 +92,10 @@ def modify_questions(survey_questions):
             if select == 0:
                 break
             new_question = input(f"\nEnter the new question for no. {select}: ").strip()
+
+            if add_question in survey_questions:
+                print("\nQuestion already exists.")
+                continue
 
             if new_question:
                 print(f"\nChanged {survey_questions[select-1]} to {new_question}")
