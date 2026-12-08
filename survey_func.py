@@ -109,7 +109,6 @@ def modify_questions(survey_questions):
                 print("New question can't be empty'")
                 continue
 
-
         elif choice_modify == 0:
             break
 
@@ -134,7 +133,6 @@ def answer_survey(survey):
     if num_respondent == 0:
         return None
 
-
     for i in range(num_respondent):
         x = 0
         print("""
@@ -145,14 +143,12 @@ def answer_survey(survey):
         -------------------------------------------------------------------------------""")
         while x < len(survey):
             print(f"\nQuestion {x + 1}: {survey[x]}")
-
             question_answer = check_input(f"Enter Answer for respondent {i + 1} (1,2,3,4,5): ", 1, 5)
 
             if survey[x] in answers:
                 answers[survey[x]].append(question_answer)
             else:
                 answers[survey[x]] = [question_answer]
-
             x += 1
 
 def display_responses(key_answer = None):
@@ -169,7 +165,7 @@ def display_responses(key_answer = None):
         print(f"\nQuestion {n + 1}: {key}")
         print("Responses: " + " | ".join(str(value) for value in values))
         if key_answer is not None:
-            print(f"\nMean: {key_answer[key]:.2f}")
+            print(f"Mean: {key_answer[key]:.2f}")
         n += 1
     print("\n========================================================")
 
