@@ -28,7 +28,7 @@ def main():
                 if not survey_q:
                     print("Question can't be empty!")
                     continue
-                if survey_q in questions:
+                if survey_q.lower() in [q.lower() for q in questions]:
                     print("Question already exists!")
                     continue
 

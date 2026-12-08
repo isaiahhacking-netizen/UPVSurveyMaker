@@ -38,22 +38,26 @@ def load_questions():
 
     except FileNotFoundError:
         return []
+def display_questions(survey_questions):
+    """
+    Loops through the survey questions and prints them
+    """
+    n=0
+    for question in survey_questions:
+        print(f'Question {n + 1}: {question}')
+        n += 1
 
 def modify_questions(survey_questions):
     """
     Tries to check if there are existing survey questions and displays them if there is and gives the user a choice to choose a question and modify it
     """
-
     if not survey_questions:
         print("\nThere are currently no survey questions. Try creating a new survey")
         return
 
     while True:
         print()
-        n = 0
-        for question in survey_questions:
-            print(f'Question {n + 1}: {question}')
-            n += 1
+        display_questions(survey_questions)
 
         print ("""
     1. Add Question
@@ -163,9 +167,7 @@ def display_responses(key_answer = None):
     print("\n=================== SURVEY RESPONSES ===================")
     for key, values in answers.items():
         print(f"\nQuestion {n + 1}: {key}")
-        print("Responses: ", end="")
-        for value in values:
-            print(value, end=" | ")
+        print("Responses: " + " | ".join(str(value) for value in values))
         if key_answer is not None:
             print(f"\nMean: {key_answer[key]}")
         n += 1
@@ -200,13 +202,13 @@ def analyze_results ():
     --------------------------------------------------------------------------------""")
     display_responses(ques_mean)
     if 1.00<=_mean <=1.80:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretations: Strongly Disagree")
+        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Strongly Disagree")
     elif 1.81<=_mean <=2.60:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretations: Disagree")
+        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Disagree")
     elif 2.61<=_mean <=3.40:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretations: Neutral")
+        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Neutral")
     elif 3.41<=_mean <=4.20:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretations: Agree")
+        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Agree")
     elif 4.21<=_mean <=5.00:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretations: Strongly Agree")
+        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Strongly Agree")
     print("========================================================")
