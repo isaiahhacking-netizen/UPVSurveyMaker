@@ -4,7 +4,7 @@ A module designed to handle operations such as creating, modifying, and analyzin
 """
 
 filename = "survey_questions.txt"
-
+answers = {}
 
 def check_input(prompt, min=None, max=None):
     """
@@ -73,6 +73,7 @@ def modify_questions(survey_questions):
 
             else:
                 print("Question can't be empty!")
+            answers.clear()
         elif choice_modify == 2:
 
             for x in range(len(survey_questions)):
@@ -83,8 +84,8 @@ def modify_questions(survey_questions):
                 break
             del survey_questions[remove_question-1]
             create_survey(survey_questions)
+            answers.clear()
         elif choice_modify == 3:
-
             for x in range(len(survey_questions)):
                 print(f"{x + 1}. {survey_questions[x]}")
             select = check_input("\nSelect no. of question to modify or 0 to exit: ",0,len(survey_questions))
@@ -98,7 +99,7 @@ def modify_questions(survey_questions):
             else:
                 print("New question can't be empty'")
                 continue
-
+            answers.clear()
         elif choice_modify == 0:
             break
 
@@ -115,12 +116,12 @@ def answer_survey(survey):
     """
     Allows the user to answer every question in the survey and returns a dictionary
     """
-    answers = {}
-
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
         return None
-    num_respondent = check_input("Enter a number of respondents: ",1)
+    num_respondent = check_input("Enter a number of respondents or 0 to exit: ",0)
+    if num_respondent == 0:
+        return None
     for i in range(num_respondent):
         x = 0
 
@@ -142,9 +143,8 @@ def answer_survey(survey):
             else:
                 answers[survey[x]] = list_val
             x += 1
-    return answers
 
-def display_responses(answers):
+def display_responses():
     """
     Checks if the survey has been answered and if so, prints it
     """
@@ -161,7 +161,7 @@ def display_responses(answers):
             print (f"{k} | ", end = " ")
         n +=1
 
-def analyze_results (answers):
+def analyze_results ():
     """
     Analyzes the results of the survey and returns the interpretation based on the Likert Scale
     """

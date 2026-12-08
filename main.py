@@ -4,7 +4,7 @@ def main():
     """
         Displays a command line interface and allows the user to choose different options / actions in a continuous loop
     """
-    answers = {}
+
     while True:
         print("\n"+"-"*5 + "Custom Survey Creator and Response Analyzer" + "-"*5)
         print("1. Create New Survey\t 4. Display Survey Responses")
@@ -17,7 +17,10 @@ def main():
             #Create a new survey and write into survey_questions.txt
             print("\n" + "="*10 + "Create New Survey" + "="*10)
             questions = []
-            n = sf.check_input("Enter number of questions: ",1)
+            n = sf.check_input("Enter number of questions or 0 to exit: ",0)
+
+            if n == 0:
+                break
 
             i = 0
             while i < n:
@@ -31,17 +34,15 @@ def main():
                 i += 1
             sf.create_survey(questions)
             print("\nSurvey successfully created!")
-            answers.clear()
 
         elif user_input ==2:
             sf.modify_questions(sf.load_questions())
-            answers.clear()
         elif user_input ==3:
-            answers = sf.answer_survey(sf.load_questions())
+            sf.answer_survey(sf.load_questions())
         elif user_input ==4:
-            sf.display_responses(answers)
+            sf.display_responses()
         elif user_input ==5:
-            sf.analyze_results(answers)
+            sf.analyze_results()
         elif user_input ==6:
             break
 
