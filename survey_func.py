@@ -21,8 +21,6 @@ def check_input(prompt, min=None, max=None):
             if max is not None and value > max:
                 print(f"Please enter an integer less than or equal to {max}.")
                 continue
-
-
             return value
 
         except ValueError:
@@ -55,6 +53,12 @@ def modify_questions(survey_questions):
         return
 
     while True:
+        print()
+        n = 0
+        for question in survey_questions:
+            print(f'Question {n + 1}: {question}')
+            n += 1
+
         print ("""
     1. Add Question
     2. Remove Question
@@ -70,14 +74,11 @@ def modify_questions(survey_questions):
             if add_question:
                 survey_questions.append(add_question)
                 create_survey(survey_questions)
-
             else:
                 print("Question can't be empty!")
             answers.clear()
-        elif choice_modify == 2:
 
-            for x in range(len(survey_questions)):
-                print(f"{x + 1}. {survey_questions[x]}")
+        elif choice_modify == 2:
             remove_question = check_input("\nEnter the question to remove or 0 to exit: ",0,len(survey_questions))
 
             if remove_question == 0:
@@ -85,9 +86,8 @@ def modify_questions(survey_questions):
             del survey_questions[remove_question-1]
             create_survey(survey_questions)
             answers.clear()
+
         elif choice_modify == 3:
-            for x in range(len(survey_questions)):
-                print(f"{x + 1}. {survey_questions[x]}")
             select = check_input("\nSelect no. of question to modify or 0 to exit: ",0,len(survey_questions))
             if select == 0:
                 break
@@ -100,6 +100,7 @@ def modify_questions(survey_questions):
                 print("New question can't be empty'")
                 continue
             answers.clear()
+
         elif choice_modify == 0:
             break
 
@@ -124,17 +125,19 @@ def answer_survey(survey):
         return None
     for i in range(num_respondent):
         x = 0
+        print("""\n
+        -------------------------------------------------------------------------------
+        choice      1             2              3               4           5
+        response    Strongly      Disagree       Neutral         Agree       Strongly
+                    Disagree                                                 Agree    
+        -------------------------------------------------------------------------------
+                            """)
+        print(f'\n\t\tRespondent Count: {i + 1}')
 
         while x < len(survey):
             list_val = []
             print(f"\nQuestion {x + 1}: {survey[x]}")
-            print("""
-                -------------------------------------------------------------------------------
-                choice      1             2              3               4           5
-                response    Strongly      Disagree       Neutral         Agree       Strongly
-                            Disagree                                                 Agree    
-                -------------------------------------------------------------------------------
-                """)
+
             question_answer = check_input(f"Enter Answer for respondent {i + 1} (1,2,3,4,5): ", 1, 5)
 
             list_val.append(question_answer)
@@ -144,7 +147,7 @@ def answer_survey(survey):
                 answers[survey[x]] = list_val
             x += 1
 
-def display_responses():
+def display_responses(key_answer = None):
     """
     Checks if the survey has been answered and if so, prints it
     """
@@ -152,14 +155,16 @@ def display_responses():
         print("\nThere are currently no answers for the survey questions.")
         return
 
-    print("\n" + "="*5 + "Survey Answers" + "="*5)
-    n = 1
-    for question, answer in answers.items():
-        print(f"\n{n}. {question}")
-        print (f"Data points: |", end= " ")
-        for k in answer:
-            print (f"{k} | ", end = " ")
-        n +=1
+    n = 0
+    print('\n\t\t\t\tRespondent\'s Answers')
+    for key, values in answers.items():
+        print(f'Question {n + 1}: ', end="")
+        for value in values:
+            print(f'  {value}  |', end="  ")
+        if key_answer:
+            print(f'  Mean: {key_answer[key]}')
+        n += 1
+        print()
 
 def analyze_results ():
     """
@@ -172,12 +177,13 @@ def analyze_results ():
     ques_mean = {}
     list_val = []
 
+
     for values in answers.values():
         for k in values:
             list_val.append(k)
 
     for key, values in answers.items():
-        _mean = sum(values)/len(values)
+        _mean = round(sum(values)/len(values), 2)
         ques_mean[key] = _mean
 
     _mean = round(sum(list_val) / len(list_val), 2)
@@ -188,15 +194,18 @@ def analyze_results ():
                                 Disagree                                                 Agree    
                     --------------------------------------------------------------------------------
                     """)
-    for key, value in ques_mean.items():
-        print (f"Question: {key} has a mean of {value}")
+    display_responses(ques_mean)
     if 1.00<=_mean <=1.80:
-        print (f"\nMean: {_mean} \nInterpretations: Strongly Disagree")
+        print (f"\nOverall Mean: {_mean} \nOverall Interpretations: Strongly Disagree")
     elif 1.81<=_mean <=2.60:
-        print (f"\nMean: {_mean} \nInterpretations: Disagree")
+        print (f"\nOverall Mean: {_mean} \nOverall Interpretations: Disagree")
     elif 2.61<=_mean <=3.40:
-        print (f"\nMean: {_mean} \nInterpretations: Neutral")
+        print (f"\nOverall Mean: {_mean} \nOverall Interpretations: Neutral")
     elif 3.41<=_mean <=4.20:
-        print (f"\nMean: {_mean} \nInterpretations: Agree")
+        print (f"\nOverall Mean: {_mean} \nOverall Interpretations: Agree")
     elif 4.21<=_mean <=5.00:
-        print (f"\nMean: {_mean} \nInterpretations: Strongly Agree")
+        print (f"\nOverall Mean: {_mean} \nOverall Interpretations: Strongly Agree")
+
+    user_exit = check_input("\nEnter 0 to Continue: ",0, 0)
+    if user_exit == 1:
+        return None

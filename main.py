@@ -8,10 +8,10 @@ def main():
     while True:
         print("\n"+"-"*5 + "Custom Survey Creator and Response Analyzer" + "-"*5)
         print("1. Create New Survey\t 4. Display Survey Responses")
-        print("2. Modify Question\t 5. Analyze Survey Results")
-        print("3. Answer Survey\t 6. Exit Program")
+        print("2. Modify Question\t\t 5. Analyze Survey Results")
+        print("3. Answer Survey\t\t 6. Exit Program")
 
-        user_input = sf.check_input("Enter option 1-6: ",1,6)
+        user_input = sf.check_input("\nEnter option 1-6: ",1,6)
 
         if user_input == 1:
             #Create a new survey and write into survey_questions.txt
