@@ -67,7 +67,7 @@ def modify_questions(survey_questions):
             add_question = input("\nEnter the question to add or 0 to return: ").strip()
             if add_question == "0":
                 break
-            if add_question in survey_questions:
+            if add_question.lower() in [q.lower() for q in survey_questions]:
                 print("\nQuestion already exists.")
                 continue
             if add_question:
@@ -93,7 +93,7 @@ def modify_questions(survey_questions):
                 break
             new_question = input(f"\nEnter the new question for no. {select}: ").strip()
 
-            if add_question in survey_questions:
+            if new_question.lower() in [q.lower() for q in survey_questions]:
                 print("\nQuestion already exists.")
                 continue
 
@@ -121,7 +121,7 @@ def create_survey(survey_questions):
 
 def answer_survey(survey):
     """
-    Allows the user to answer every question in the survey and returns a dictionary
+    Allows the user to answer every question in the survey
     """
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
