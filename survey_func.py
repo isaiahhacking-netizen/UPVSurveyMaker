@@ -14,7 +14,6 @@ def check_input(prompt, min=None, max=None):
     while True:
         try:
             value = int(input(prompt))
-
             if min is not None and value < min:
                 print(f"Please enter an integer greater than or equal to {min}.")
                 continue
@@ -22,6 +21,7 @@ def check_input(prompt, min=None, max=None):
             if max is not None and value > max:
                 print(f"Please enter an integer less than or equal to {max}.")
                 continue
+
 
             return value
 
@@ -64,8 +64,9 @@ def modify_questions(survey_questions):
         choice_modify = check_input("Enter (0-3): ",0,3)
         if choice_modify == 1:
 
-            add_question = input("\nEnter the new question: ")
-
+            add_question = input("\nEnter the new question or 0 to exit: ")
+            if add_question == "0":
+                break
             if add_question:
                 survey_questions.append(add_question)
                 create_survey(survey_questions)
@@ -76,14 +77,19 @@ def modify_questions(survey_questions):
 
             for x in range(len(survey_questions)):
                 print(f"{x + 1}. {survey_questions[x]}")
-            remove_question = check_input("\nEnter the question to remove: ",1,len(survey_questions))
+            remove_question = check_input("\nEnter the question to remove or 0 to exit: ",0,len(survey_questions))
+
+            if remove_question == 0:
+                break
             del survey_questions[remove_question-1]
             create_survey(survey_questions)
         elif choice_modify == 3:
 
             for x in range(len(survey_questions)):
                 print(f"{x + 1}. {survey_questions[x]}")
-            select = check_input("\nSelect no. of question to modify: ",1,len(survey_questions))
+            select = check_input("\nSelect no. of question to modify or 0 to exit: ",0,len(survey_questions))
+            if select == 0:
+                break
             new_question = input(f"\nEnter the new question for no. {select}: ")
 
             if new_question:
