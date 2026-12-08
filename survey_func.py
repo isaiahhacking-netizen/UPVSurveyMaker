@@ -169,7 +169,7 @@ def display_responses(key_answer = None):
         print(f"\nQuestion {n + 1}: {key}")
         print("Responses: " + " | ".join(str(value) for value in values))
         if key_answer is not None:
-            print(f"\nMean: {key_answer[key]}")
+            print(f"\nMean: {key_answer[key]:.2f}")
         n += 1
     print("\n========================================================")
 
