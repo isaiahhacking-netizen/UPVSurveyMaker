@@ -199,7 +199,7 @@ def display_responses(key_answer = None):
 
 def analyze_results ():
     """
-    Analyzes the results of the survey and returns the interpretation based on the Likert Scale
+    Analyzes the results of the survey and prints the interpretation based on the Likert Scale
     """
     if not answers:
         print("\nThere are currently no results to analyze.")
@@ -215,10 +215,9 @@ def analyze_results ():
 
     #Calculate the mean for each question and store it to a dictionary
     for key, values in answers.items():
-        _mean = round(sum(values) / len(values), 2)
-        ques_mean[key] = _mean
+        ques_mean[key] = round(sum(values) / len(values),2)
 
-    _mean = round(sum(list_val) / len(list_val), 2)
+    _mean = round(sum(list_val) / len(list_val),2)
     print("""
     --------------------------------------------------------------------------------
     Mean Range  1.00 - 1.80   1.81 - 2.60    2.61 - 3.40     3.41 - 4.20   4.21 - 5.00
@@ -233,15 +232,15 @@ def analyze_results ():
 
 def interpretation(_mean):
     """
-    Used to print and interpret the mean for analyze_results function
+    Used to print and interpret the mean for analyze_results function based on the Likert Scale, rounded to 2 decimal places
     """
     if 1.00<=_mean<=1.80:
-        print (f"Mean: {_mean} \nInterpretation: Strongly Disagree")
+        print (f"Mean: {_mean:.2f} \nInterpretation: Strongly Disagree")
     elif 1.81<=_mean <=2.60:
-        print (f"Mean: {_mean} \nInterpretation: Disagree")
+        print (f"Mean: {_mean:.2f} \nInterpretation: Disagree")
     elif 2.61<=_mean <=3.40:
-        print (f"Mean: {_mean} \nInterpretation: Neutral")
+        print (f"Mean: {_mean:.2f} \nInterpretation: Neutral")
     elif 3.41<=_mean <=4.20:
-        print (f"Mean: {_mean} \nInterpretation: Agree")
+        print (f"Mean: {_mean:.2f} \nInterpretation: Agree")
     elif 4.21<=_mean <=5.00:
-        print (f"Mean: {_mean} \nInterpretation: Strongly Agree")
+        print (f"Mean: {_mean:.2f} \nInterpretation: Strongly Agree")
