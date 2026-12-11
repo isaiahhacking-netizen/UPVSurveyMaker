@@ -165,7 +165,7 @@ def display_responses(key_answer = None):
         print(f"\nQuestion {n + 1}: {key}")
         print("Responses: " + " | ".join(str(value) for value in values))
         if key_answer is not None:
-            print(f"Mean: {key_answer[key]:.2f}")
+            interpretation(key_answer[key])
         n += 1
     print("\n========================================================")
 
@@ -197,14 +197,22 @@ def analyze_results ():
                 Disagree                                                 Agree    
     --------------------------------------------------------------------------------""")
     display_responses(ques_mean)
+    print('Overall', end =' ')
+    interpretation(_mean)
+
+def interpretation(_mean):
+    """
+    Used to print and interpret the mean for analyze_results functiono
+    """
     if 1.00<=_mean <=1.80:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Strongly Disagree")
+        print (f"Mean: {_mean:} \nInterpretation: Strongly Disagree")
     elif 1.81<=_mean <=2.60:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Disagree")
+        print (f"Mean: {_mean:} \nInterpretation: Disagree")
     elif 2.61<=_mean <=3.40:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Neutral")
+        print (f"Mean: {_mean:} \nInterpretation: Neutral")
     elif 3.41<=_mean <=4.20:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Agree")
+        print (f"Mean: {_mean:} \nInterpretation: Agree")
     elif 4.21<=_mean <=5.00:
-        print (f"Overall Mean: {_mean:.2f} \nOverall Interpretation: Strongly Agree")
+        print (f"Mean: {_mean:} \nInterpretation: Strongly Agree")
     print("========================================================")
+
