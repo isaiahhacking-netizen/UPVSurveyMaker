@@ -1,4 +1,3 @@
-
 """
 A module designed to handle operations such as creating, modifying, and analyzing a survey
 """
@@ -154,6 +153,7 @@ def answer_survey(survey):
         return None
 
     num_respondent = check_input("Enter a number of respondents or 0 to return: ",0)
+
     if num_respondent == 0:
         return None
 
