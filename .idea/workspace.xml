@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="54b8f8b0-1e0a-4de7-973b-285bc7d83532" name="Changes" comment="Optimized Everything">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_08_12_2026_8_44_PM__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/survey_func.py" beforeDir="false" afterPath="$PROJECT_DIR$/survey_func.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/survey_questions.txt" beforeDir="false" afterPath="$PROJECT_DIR$/survey_questions.txt" afterDir="false" />
     </list>
@@ -123,7 +123,7 @@
       <workItem from="1796659723924" duration="1062000" />
       <workItem from="1796661001262" duration="13973000" />
       <workItem from="1796743438924" duration="1709000" />
-      <workItem from="1796976535403" duration="2241000" />
+      <workItem from="1796976535403" duration="9252000" />
     </task>
     <task id="LOCAL-00001" summary="ewf">
       <option name="closed" value="true" />
@@ -189,7 +189,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796733774774</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Optimized Everything">
+      <option name="closed" value="true" />
+      <created>1796979071721</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796979071721</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -203,6 +211,6 @@
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/UPVSurveyMaker$survey_func.coverage" NAME="survey_func Coverage Results" MODIFIED="1796733638534" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/UPVSurveyMaker$main.coverage" NAME="main Coverage Results" MODIFIED="1796977748916" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/UPVSurveyMaker$main.coverage" NAME="main Coverage Results" MODIFIED="1796986175960" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
