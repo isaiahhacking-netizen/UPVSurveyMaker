@@ -36,9 +36,10 @@ def load_questions():
     try:
         with open(filename, "r") as file:
             for line in file:
-                #skips blank lines
-                if line.strip():
-                    questions.append(line.strip())
+                text = line.strip()
+                # adds the line only if it is not blank and not already in the list
+                if text and text.lower() not in [q.lower() for q in questions]:
+                    questions.append(text)
 
         return questions
     except FileNotFoundError:
