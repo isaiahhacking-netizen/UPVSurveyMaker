@@ -1,3 +1,5 @@
-Pogi ako
-mas pogi ako
-mas pogi siya
+Coding in python makes Math 153 more fun than regular math classes.
+Fixing bugs in my code gives me a headache.
+I do not enjoy turning problems into flowcharts and algorithms.
+Troubleshooting code with my groupmates makes lab sessions fun.
+Sir Hyke's teaching style is so fun and direct you can always learn something new.

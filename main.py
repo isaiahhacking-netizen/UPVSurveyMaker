@@ -1,8 +1,12 @@
+"""
+A module designed to allow users to easily create surveys, modify questions, and analyze results according to the 5 point Likert Scale
+"""
 import survey_func as sf
 
 def main():
     """
         Displays a command line interface and allows the user to choose different options / actions in a continuous loop
+        And performs the task depending on the user input
     """
     while True:
         print("\n"+"-"*5 + "Custom Survey Creator and Response Analyzer" + "-"*5)
@@ -39,23 +43,23 @@ def main():
             sf.create_survey(questions)
             print("\nSurvey successfully created!")
 
-        #call modify question function with from survey_questions.txt questions
+        #Modify Questions
         elif user_input ==2:
             sf.modify_questions(sf.load_questions())
 
-        #call answer survey function with from survey_questions.txt questions
+        #Answer Survey
         elif user_input ==3:
             sf.answer_survey(sf.load_questions())
 
-        #call display responses function
+        #Prints the current survey responses
         elif user_input ==4:
             sf.display_responses()
 
-        #call analyze result function
+        #Prints the analysis of the survey responses
         elif user_input ==5:
             sf.analyze_results()
 
-        #exits the program
+        #Exits the program
         elif user_input ==6:
             print ("\nProgram ended. Thank you!")
             break

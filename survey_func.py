@@ -4,13 +4,13 @@ A module designed to handle operations such as creating, modifying, and analyzin
 """
 
 filename = "survey_questions.txt"
-answers = {}            # question and with value as a list of answer
+answers = {}
 
-# error catching for minimum and maximum value
 def check_input(prompt, minimum=None, maximum=None):
     """
     Checks whether the input is an integer and, if specified,
     whether it is within the given minimum and maximum.
+    Also allows the user to input again
     """
     while True:
         try:
@@ -32,20 +32,18 @@ def load_questions():
     """
     Tries to load the survey_questions.txt and returns a list of the questions
     """
-    #pre padelete nalng if makita mo to pre pero ginanto ko nlng para mabilis maintindihan
-    #tas binago ko to kasi yung empty string sa isang line pwede siya maging question.
-    #ikaw bahala pre if i-list comprehenstion mo pa
-
     questions = []
     try:
         with open(filename, "r") as file:
             for line in file:
-                line = line.strip()
-                if line:             #skip blank lines
-                    questions.append(line)
+                #skips blank lines
+                if line.strip():
+                    questions.append(line.strip())
+
         return questions
     except FileNotFoundError:
         return []
+
 def display_questions(survey_questions):
     """
     Loops through the survey questions and prints them
@@ -59,12 +57,11 @@ def modify_questions(survey_questions):
     """
     Tries to check if there are existing survey questions and displays them if there is and gives the user a choice to choose a question and modify it
     """
-    #checks if parameter has elements
     if not survey_questions:
         print("\nThere are currently no survey questions. Try creating a new survey")
         return
 
-    # loops for modify menu to allow user to repeatedly modify question and returns to the main menu
+    # loops for modify menu to allow user to repeatedly modify questions
     while True:
         print()
         display_questions(survey_questions)
@@ -79,11 +76,10 @@ def modify_questions(survey_questions):
         if choice_modify == 1:
             add_question = input("\nEnter the question to add or 0 to return: ").strip()
 
-            # return to the modify menu
             if add_question == "0":
                 continue
 
-            # check if the inputted question is in the survey question list
+            #checks if the question already exists
             if add_question.lower() in [q.lower() for q in survey_questions]:
                 print("\nQuestion already exists.")
                 continue
@@ -94,7 +90,6 @@ def modify_questions(survey_questions):
                 survey_questions.append(add_question)
                 create_survey(survey_questions)
 
-            # This executes if the user input is empty
             else:
                 print("Question can't be empty!")
                 continue
@@ -102,9 +97,12 @@ def modify_questions(survey_questions):
         #removes a specific question
         elif choice_modify == 2:
             remove_question = check_input("\nEnter the number of question to remove or 0 to return: ",0,len(survey_questions))
+
             if remove_question == 0:
                 continue
             print(f"\nRemoved question {survey_questions[remove_question-1]} from the survey")
+
+            #removes the question from the survey and updates the survey
             del survey_questions[remove_question-1]
             create_survey(survey_questions)
 
@@ -115,8 +113,8 @@ def modify_questions(survey_questions):
                 continue
             new_question = input(f"\nEnter the new question for no. {select}: ").strip()
 
-            # checks if inputted question is in survey question
-            if new_question.lower() in [q.lower() for q in survey_questions]:
+            #Checks for duplicate question excluding the current selected question to allow user to change capitalization
+            if new_question.lower() in [q.lower() for q in survey_questions if q != survey_questions[select - 1]]:
                 print("\nQuestion already exists.")
                 continue
 
@@ -126,24 +124,22 @@ def modify_questions(survey_questions):
                 survey_questions[select-1] = new_question
                 create_survey(survey_questions)
 
-            # this executes if new_question is empty
             else:
                 print("New question can't be empty")
                 continue
 
-        # exits the modify menu
         elif choice_modify == 0:
             break
 
 def create_survey(survey_questions):
     """
     Takes the survey questions and creates a file named survey_questions.txt
-    and then adds the contents of the survey to the file
+    and then adds the contents of the survey to the file and also clears the answers
     """
-    #delete all data in the dictionary to ensure consistency
+
+    #Clear answers so responses are synced up with current survey
     answers.clear()
 
-    #overwrite survey_questions.txt with the list of survey_question
     with open(filename,"w") as file:
         for line in survey_questions:
             file.write(line + "\n")
@@ -152,7 +148,6 @@ def answer_survey(survey):
     """
     Allows the user to answer every question in the survey
     """
-    # checks if parameter has elements
     if not survey:
         print("\nThere are currently no questions to answer. Try creating a survey first")
         return None
@@ -161,7 +156,7 @@ def answer_survey(survey):
     if num_respondent == 0:
         return None
 
-    #this loop executes according with its num of respondents
+    #Loop to make each respondent answer the set of questions
     for i in range(num_respondent):
         x = 0
         print("""
@@ -170,11 +165,11 @@ def answer_survey(survey):
         Response    Strongly      Disagree       Neutral         Agree       Strongly
                     Disagree                                                 Agree    
         -------------------------------------------------------------------------------""")
-        # this loop pairs the question with its answer as key and value in the answer dictionary
         while x < len(survey):
             print(f"\nQuestion {x + 1}: {survey[x]}")
             question_answer = check_input(f"Enter Answer for respondent {i + 1} (1,2,3,4,5): ", 1, 5)
 
+            #Adds the respondents answers to the answers dictionary with the question as the key
             if survey[x] in answers:
                 answers[survey[x]].append(question_answer)
             else:
@@ -185,7 +180,6 @@ def display_responses(key_answer = None):
     """
     Checks if the survey has been answered and if so, prints it
     """
-    # checks if answer dictionary has elements
     if not answers:
         print("\nThere are currently no answers for the survey questions.")
         return
@@ -207,7 +201,6 @@ def analyze_results ():
     """
     Analyzes the results of the survey and returns the interpretation based on the Likert Scale
     """
-    # check if answer dictionary has elements
     if not answers:
         print("\nThere are currently no results to analyze.")
         return None
@@ -215,17 +208,16 @@ def analyze_results ():
     ques_mean = {}      #contains the question with its mean
     list_val = []       #contains all the answer for all respondent
 
-    #this loop appends all values to the list_val
+    #Stores all the answers of the respondents for overall interpretation
     for values in answers.values():
         for k in values:
             list_val.append(k)
 
-    #this loop calculate mean for each question and store it to a dictionary
+    #Calculate the mean for each question and store it to a dictionary
     for key, values in answers.items():
         _mean = round(sum(values) / len(values), 2)
         ques_mean[key] = _mean
 
-    # overall mean
     _mean = round(sum(list_val) / len(list_val), 2)
     print("""
     --------------------------------------------------------------------------------
@@ -234,8 +226,10 @@ def analyze_results ():
                 Disagree                                                 Agree    
     --------------------------------------------------------------------------------""")
     display_responses(ques_mean)        #responses of each question with its mean
-    print('Overall', end =' ')          #overall mean
+    print('Overall', end =' ')
     interpretation(_mean)
+    print("========================================================")
+
 
 def interpretation(_mean):
     """
@@ -251,5 +245,3 @@ def interpretation(_mean):
         print (f"Mean: {_mean} \nInterpretation: Agree")
     elif 4.21<=_mean <=5.00:
         print (f"Mean: {_mean} \nInterpretation: Strongly Agree")
-    print("========================================================")
-
