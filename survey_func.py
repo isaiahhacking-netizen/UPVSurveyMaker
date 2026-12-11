@@ -179,7 +179,7 @@ def answer_survey(survey):
 
 def display_responses(key_answer = None):
     """
-    Checks if the survey has been answered and if so, prints it
+    Checks if the survey has been answered and if so, prints it with its responses, if key_answer is given, also prints each mean and its interpretation
     """
     if not answers:
         print("\nThere are currently no answers for the survey questions.")
